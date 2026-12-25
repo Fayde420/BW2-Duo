@@ -1,10 +1,11 @@
 # BW2-Duo — Live-Tracker (Duo-Soullink)
 
 Live-Anzeige eines **2-Spieler-Soullinks** in Pokémon Schwarz 2: Teams, PC-Box,
-aktueller Gegner (folgt automatisch dem Kampf), Routen und Orden — direkt aus
-dem laufenden Spiel.
+aktueller Gegner, Encounter, Routen und Orden — direkt aus dem laufenden Spiel.
 
 **Live:** https://fayde420.github.io/BW2-Duo/  (Passwort erforderlich)
+
+![Duo-Soullink](img/screenshot.png)
 
 ## Schnellstart: Tracker-Starter
 
@@ -12,34 +13,52 @@ Ein Programm für alles — **kein Python nötig**:
 
 **[⬇ BW2-Tracker-Starter.exe herunterladen](https://github.com/Fayde420/BW2-Duo/releases/latest/download/BW2-Tracker-Starter.exe)**
 
-Modus wählen, ROM wählen, **Starten** — es öffnet BizHawk mit Lua und
+Modus wählen, ROM wählen, **Starten** — es öffnet BizHawk mit dem Lua-Skript und
 übernimmt die Übertragung selbst. Die Einrichtung steht auf der
 [Release-Seite](https://github.com/Fayde420/BW2-Duo/releases/latest).
 
-Die Schritte unten brauchst du nur, wenn du es lieber von Hand machst.
+Du brauchst außerdem **BizHawk** (melonDS-Core) und dein eigenes ROM der
+**deutschen Schwarzen Edition 2**; beides ist hier nicht enthalten.
 
-## Mitspielen — Tracker einrichten
-Du brauchst: **BizHawk** (melonDS-Core), dein **BW2-ROM**, **Python 3**.
+## Was automatisch passiert
 
-1. Den Ordner **`tracker/`** herunterladen.
-2. *(Meist überflüssig — nur prüfen!)* Beim Laden des Lua-Skripts zeigt die
-   BizHawk-Konsole `state.json → <Ordner>`. Zeigt sie **deinen tracker-Ordner**,
-   ist nichts weiter zu tun. Nur falls dort ein falscher Pfad steht: einmalig
-   festlegen (Pfad anpassen!) und danach CMD **und** BizHawk neu starten:
+- **Encounter:** Die erste wilde Begegnung einer Route wird eingetragen, auch wenn
+  gerade niemand die Website offen hat. Dupes und der Tutorial-Kampf auf Route 19
+  zählen nicht.
+- **Fang und Tod:** Haben alle gefangen, entsteht der Soullink. Geht eines K.o., gelten
+  alle Partner als tot; wessen Pokémon es war, zählt oben mit.
+- **Orden** und Routen werden abgehakt.
+
+Alles lässt sich von Hand korrigieren. Unbekannte Orte fragt die Website einmal ab.
+
+**Runs:** Ein Klick in der Run-Übersicht zeigt einen Run nur an. Erst
+**▶ Aktivieren** legt fest, in welchen Run die Tracker aller Spieler schreiben.
+
+## Sonderbonbon-Cheat
+
+Das Lua-Skript hält immer Sonderbonbons in der Medizin-Tasche bereit, damit man
+nicht leveln muss. Sie bekommen einen eigenen Platz, andere Items bleiben
+unberührt. Ohne Cheat spielen: im Tracker-Starter unter *Erweitert …* den Haken
+entfernen oder in `live_team.lua` `CHEAT_RARE_CANDY` auf `false` setzen.
+
+## Ohne den Tracker-Starter
+
+Dafür brauchst du zusätzlich **Python 3**.
+
+1. Den Ordner **`tracker/`** herunterladen (alle Dateien zusammen lassen).
+2. In BizHawk das ROM laden, dann **Tools → Lua Console** → `live_team.lua`.
+   Die Konsole zeigt `state.json → <Ordner>`. Steht dort nicht dein
+   `tracker`-Ordner, einmalig festlegen und BizHawk neu starten:
    ```cmd
    setx AUTOTRACKER_DIR "C:\Pfad\zum\tracker"
    ```
-3. BizHawk → ROM laden → **Tools → Lua Console** → `live_team.lua` laden
-   (Konsole zeigt `state.json → <dein Ordner>`).
-4. Bridge starten — jeder Spieler hat einen festen Slot:
-   - **Spieler 1:** `start_duo_p1.bat`  (= `python bridge_duo.py --player p1`)
-   - **Spieler 2:** `start_duo_p2.bat`  (= `--player p2`)
-5. Diese Seite öffnen (Passwort eingeben) → oben auf den **Spielernamen
-   klicken** und den echten Namen eintragen. Die Namen sind **pro Run frei
-   wählbar**.
+3. Bridge starten: `start_duo_p1.bat` oder `start_duo_p2.bat`.
+4. Website öffnen — die Daten erscheinen live.
 
-Fertig — die Daten erscheinen live.
+Wer welcher Spieler ist, stellst du auf der Website ein: Run-Übersicht → Ordner →
+Spielernamen, oder mit einem Klick auf den Namen oben rechts.
 
 ## Hinweise
-- Die Firebase-DB ist offen (kein Login) — teile die URL nicht breit.
-- BW2-ROM & BizHawk sind nicht enthalten (besorgst du selbst).
+
+- Inoffizielles Fanprojekt, nicht verbunden mit Nintendo, Game Freak oder The
+  Pokémon Company. Daten und Bilder: [PokéAPI](https://pokeapi.co/).
